@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Media — Online Magazine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Digital Media</h1>
+  <p>Modern Insights for the Digital World</p>
+  <button onclick="goPayment()">Subscribe</button>
+</header>
+
+<section class="issues">
+  <h2>Latest Issues</h2>
+
+<!-- ================= MEMBER INFO ================= -->
+<section class="member-center" id="memberSection" style="display:none;">
+  <div class="member-card">
+    <p id="welcome"></p>
+    <p id="memberInfo"></p>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
+</section>
+
+  <!-- Issue 01 : Free -->
+  <div class="card">
+    <h3>Issue #01 — When AI Absorbs Local Voices</h3>
+    <p class="free">Free Preview</p>
+    <p>AI is reshaping the structure of storytelling, culture, and local voices...</p>
+    <a href="issue01.html">Read</a>
+  </div>
+
+  <!-- Issue 02 : Member -->
+  <div class="card locked">
+    <h3>Issue #02 — The Creator Economy</h3>
+    <p class="locked-text">Members Only</p>
+    <button onclick="openIssue('issue02.html')">Read Full Issue</button>
+  </div>
+
+  <!-- Issue 03 : Member -->
+  <div class="card locked">
+    <h3>Issue #03 — Digital Marketing in 2026</h3>
+    <p class="locked-text">Members Only</p>
+    <button onclick="openIssue('issue03.html')">Read Full Issue</button>
+  </div>
+
+  <!-- Issue 04 : Member -->
+  <div class="card locked">
+    <h3>Issue #04 — Social Media & AI Slop</h3>
+    <p class="locked-text">Members Only</p>
+    <button onclick="openIssue('issue04.html')">Read Full Issue</button>
+  </div>
+
+  <!-- Issue 05 : Member -->
+  <div class="card locked">
+    <h3>Issue #05 — AI in Modern Marketing</h3>
+    <p class="locked-text">Members Only</p>
+    <button onclick="openIssue('issue05.html')">Read Full Issue</button>
+  </div>
+
+</section>
+
+<!-- ================= MEMBER INFO ================= -->
+<section class="member-center" id="memberSection" style="display:none;">
+  <div class="member-card">
+    <p id="welcome"></p>
+    <p id="memberInfo"></p>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<footer class="contact">
+  <h2>Contact Us</h2>
+
+  <!-- Contact Information -->
+  <div class="contact-box">
+    <p>📧 Email: <a href="mailto:suchanat442@email.com">suchanat442@email.com</a></p>
+    <p>📞 Phone: 098-999-9988</p>
+    <p>📍 Address: Digital Business Technology Department, Thailand</p>
+
+    <div class="social">
+      <a href="https://line.me/ti/p/~yourlineid" target="_blank">LINE</a> |
+      <a href="https://www.facebook.com/suchanat.323507?locale=en_US" target="_blank">
+        Facebook
+      </a> |
+      <a href="https://www.instagram.com/palmmy.p2p/" target="_blank">
+        Instagram
+      </a>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <form id="contactForm">
+    <input type="text" id="contactName" placeholder="Your Name" required>
+    <input type="email" id="contactEmail" placeholder="Email" required>
+    <textarea id="contactMessage" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="contactStatus"></p>
+
+  <p class="copyright">
+    © 2026 Digital Media. All rights reserved.
+  </p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script.js"></script>
+
+<script>
+const memberData = JSON.parse(localStorage.getItem("memberData"));
+
+if (memberData) {
+  document.getElementById("welcome").innerText =
+    "Welcome, " + memberData.name;
+
+  document.getElementById("memberInfo").innerText =
+    `Plan: ${memberData.plan === "monthly" ? "Monthly" : "Yearly"}
+    (Expires: ${new Date(memberData.expiry).toLocaleDateString()})`;
+
+  document.getElementById("memberSection").style.display = "flex";
+}
+</script>
+
+</body>
+</html>

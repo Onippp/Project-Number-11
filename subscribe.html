@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Membership Subscription</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f111a;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.box {
+  background: #1a1d2e;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+}
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+}
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.price {
+  margin-top: 10px;
+  color: #00eaff;
+}
+.back {
+  background: none;
+  border: 1px solid #555;
+  color: #ccc;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Subscribe</h2>
+  <p>Choose the plan that suits you</p>
+
+  <input type="text" id="name" placeholder="Name" required>
+  <input type="email" id="email" placeholder="Email" required>
+
+  <select id="plan" onchange="updatePrice()">
+    <option value="">-- Select a Plan --</option>
+    <option value="monthly">Monthly</option>
+    <option value="yearly">Yearly</option>
+  </select>
+
+  <p class="price" id="price"></p>
+
+  <button onclick="subscribe()">Pay & Subscribe</button>
+  <button class="back" onclick="goBack()">← Back</button>
+</div>
+
+<script>
+function updatePrice() {
+  const plan = document.getElementById("plan").value;
+  const price = document.getElementById("price");
+
+  if (plan === "monthly") {
+    price.innerText = "Price: 99 THB / month";
+  } else if (plan === "yearly") {
+    price.innerText = "Price: 999 THB / year";
+  } else {
+    price.innerText = "";
+  }
+}
+
+function subscribe() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const plan = document.getElementById("plan").value;
+
+  if (!name || !email || !plan) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const now = new Date();
+  let expiry = new Date();
+
+  if (plan === "monthly") {
+    expiry.setMonth(now.getMonth() + 1);
+  } else {
+    expiry.setFullYear(now.getFullYear() + 1);
+  }
+
+  const memberData = {
+    name: name,
+    email: email,
+    plan: plan,
+    expiry: expiry.toISOString()
+  };
+
+  localStorage.setItem("member", "true");
+  localStorage.setItem("memberData", JSON.stringify(memberData));
+
+  alert("Subscription successful 🎉");
+  window.location.href = "index.html";
+}
+
+function goBack() {
+  window.history.back();
+}
+</script>
+
+</body>
+</html>
